@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McNath Academy - Business Growth Education & Profit Optimization Tools</title>
+    <meta name="description" content="McNath Academy provides business growth education, profit optimization strategies, and free calculators for business owners. Learn to scale your business profitably.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #7c3aed;
+            --secondary-color: #8b5cf6;
+            --accent-color: #a855f7;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --text-color: #1f2937;
+            --light-bg: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #059669;
+            border-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .calculator-tabs {
+            background-color: var(--light-bg);
+            padding: 100px 0;
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .nav-pills .nav-link {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid #e5e7eb;
+            margin: 0 10px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .form-control-custom {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.25);
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .result-metric {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .courses-section {
+            padding: 100px 0;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .course-price {
+            background: var(--success-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonials-section {
+            background-color: var(--light-bg);
+            padding: 100px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-family: serif;
+        }
+        
+        .navbar-custom {
+            background-color: white !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-pills .nav-link {
+                margin: 5px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>McNath Academy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calculators">Free Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Success Stories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary-custom text-white px-3" href="#contact">Start Learning</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Scale Your Business to $10M+</h1>
+                        <p class="hero-subtitle">Learn proven strategies from successful entrepreneurs who've built and exited multiple businesses. Get the tools, knowledge, and support to accelerate your growth.</p>
+                        <div class="hero-buttons">
+                            <a href="#calculators" class="btn btn-primary-custom btn-lg me-3">
+                                <i class="fas fa-calculator me-2"></i>Free Business Tools
+                            </a>
+                            <a href="#courses" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-play me-2"></i>Explore Courses
+                            </a>
+                        </div>
+                        <div class="mt-4">
+                            <small class="opacity-75">✓ 5,000+ Students &nbsp;&nbsp;&nbsp; ✓ $500M+ in Student Growth &nbsp;&nbsp;&nbsp; ✓ Money-Back Guarantee</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="text-center">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHJ4PSIyMCIvPgo8cGF0aCBkPSJNMTAwIDIwMEwxNTAgMTUwTDIwMCAxMDBMMjUwIDEyMEwzMDAgODAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjIwMCIgcj0iNiIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjYiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEyMCIgcj0iNiIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMzAwIiBjeT0iODAiIHI9IjYiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjgwIiB5PSIyMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMiLz4KPHN2ZyB4PSIzMjAiIHk9IjUwIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAiPgogIDx0ZXh0IHg9IjMwIiB5PSIyNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtZmFtaWx5PSJBcmlhbCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzAwJTwvdGV4dD4KPC9zdmc+Cjwvc3ZnPgo=" alt="Business Growth Chart" class="img-fluid" style="max-width: 400px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-label">Students Trained</div>
+                        <p class="text-muted">Business owners educated</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">$500M+</div>
+                        <div class="stat-label">Student Growth</div>
+                        <p class="text-muted">Combined revenue increases</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">300%</div>
+                        <div class="stat-label">Average Growth</div>
+                        <p class="text-muted">Revenue increase in 24 months</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Success Rate</div>
+                        <p class="text-muted">Students achieving goals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Calculators Section -->
+    <section id="calculators" class="calculator-tabs">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Free Business Calculators</h2>
+                <p class="lead text-muted">Powerful tools to analyze and optimize your business performance</p>
+            </div>
+            
+            <!-- Calculator Navigation -->
+            <ul class="nav nav-pills justify-content-center mb-5" id="calculatorTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="profit-tab" data-bs-toggle="pill" data-bs-target="#profit" type="button" role="tab" aria-controls="profit" aria-selected="true">
+                        <i class="fas fa-chart-line me-2"></i>Profit Margin
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="breakeven-tab" data-bs-toggle="pill" data-bs-target="#breakeven" type="button" role="tab" aria-controls="breakeven" aria-selected="false">
+                        <i class="fas fa-balance-scale me-2"></i>Break-Even
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="growth-tab" data-bs-toggle="pill" data-bs-target="#growth" type="button" role="tab" aria-controls="growth" aria-selected="false">
+                        <i class="fas fa-rocket me-2"></i>Growth Rate
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="roi-tab" data-bs-toggle="pill" data-bs-target="#roi" type="button" role="tab" aria-controls="roi" aria-selected="false">
+                        <i class="fas fa-dollar-sign me-2"></i>ROI Calculator
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Calculator Content -->
+            <div class="tab-content" id="calculatorTabsContent">
+                <!-- Profit Margin Calculator -->
+                <div class="tab-pane fade show active" id="profit" role="tabpanel" aria-labelledby="profit-tab">
+                    <div class="calculator-card">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold mb-3">Profit Margin Calculator</h3>
+                            <p class="text-muted">Calculate your gross and net profit margins to understand business profitability</p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <form id="profitForm">
+                                    <div class="mb-4">
+                                        <label for="revenue" class="form-label fw-bold">Annual Revenue ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="revenue" placeholder="e.g., 2000000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="cogs" class="form-label fw-bold">Cost of Goods Sold ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="cogs" placeholder="e.g., 800000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="expenses" class="form-label fw-bold">Operating Expenses ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="expenses" placeholder="e.g., 600000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="industry" class="form-label fw-bold">Industry</label>
+                                        <select class="form-control form-control-custom" id="profitIndustry" required>
+                                            <option value="">Select Industry</option>
+                                            <option value="software">Software/SaaS</option>
+                                            <option value="professional">Professional Services</option>
+                                            <option value="retail">Retail</option>
+                                            <option value="manufacturing">Manufacturing</option>
+                                            <option value="construction">Construction</option>
+                                            <option value="healthcare">Healthcare</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">
+                                        <i class="fas fa-calculator me-2"></i>Calculate Profit Margins
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div id="profitResults" style="display: none;">
+                                    <div class="result-card">
+                                        <h4 class="mb-4">Your Profit Analysis</h4>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h2" id="grossMargin">-</div>
+                                            <div>Gross Profit Margin</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h2" id="netMargin">-</div>
+                                            <div>Net Profit Margin</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="grossProfit">-</div>
+                                            <div>Gross Profit</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="netProfit">-</div>
+                                            <div>Net Profit</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-4 bg-light rounded">
+                                        <h5>Industry Benchmark Comparison:</h5>
+                                        <div id="industryComparison" class="mt-3"></div>
+                                        <div class="text-center mt-3">
+                                            <button class="btn btn-success btn-lg" onclick="showProfitLeadForm()">
+                                                <i class="fas fa-rocket me-2"></i>Get Profit Optimization Plan
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Break-Even Calculator -->
+                <div class="tab-pane fade" id="breakeven" role="tabpanel" aria-labelledby="breakeven-tab">
+                    <div class="calculator-card">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold mb-3">Break-Even Analysis Calculator</h3>
+                            <p class="text-muted">Determine how much you need to sell to cover all your costs</p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <form id="breakevenForm">
+                                    <div class="mb-4">
+                                        <label for="fixedCosts" class="form-label fw-bold">Fixed Costs (Monthly) ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="fixedCosts" placeholder="e.g., 50000" required>
+                                        <small class="text-muted">Rent, salaries, insurance, etc.</small>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="variableCostPerUnit" class="form-label fw-bold">Variable Cost Per Unit ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="variableCostPerUnit" step="0.01" placeholder="e.g., 25.00" required>
+                                        <small class="text-muted">Materials, labor per unit sold</small>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="pricePerUnit" class="form-label fw-bold">Selling Price Per Unit ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="pricePerUnit" step="0.01" placeholder="e.g., 100.00" required>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">
+                                        <i class="fas fa-calculator me-2"></i>Calculate Break-Even Point
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div id="breakevenResults" style="display: none;">
+                                    <div class="result-card">
+                                        <h4 class="mb-4">Break-Even Analysis</h4>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h2" id="breakevenUnits">-</div>
+                                            <div>Units to Break Even</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h2" id="breakevenRevenue">-</div>
+                                            <div>Revenue to Break Even</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="contributionMargin">-</div>
+                                            <div>Contribution Margin</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-4 bg-light rounded">
+                                        <h5>Profit Projections:</h5>
+                                        <div id="profitProjections" class="mt-3"></div>
+                                        <div class="text-center mt-3">
+                                            <button class="btn btn-success btn-lg" onclick="showBreakevenLeadForm()">
+                                                <i class="fas fa-chart-line me-2"></i>Get Growth Strategy
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Growth Rate Calculator -->
+                <div class="tab-pane fade" id="growth" role="tabpanel" aria-labelledby="growth-tab">
+                    <div class="calculator-card">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold mb-3">Business Growth Rate Calculator</h3>
+                            <p class="text-muted">Plan your growth trajectory and investment requirements</p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <form id="growthForm">
+                                    <div class="mb-4">
+                                        <label for="currentRevenue" class="form-label fw-bold">Current Annual Revenue ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="currentRevenue" placeholder="e.g., 1000000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="targetRevenue" class="form-label fw-bold">Target Revenue ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="targetRevenue" placeholder="e.g., 5000000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="timeframe" class="form-label fw-bold">Timeframe (Years)</label>
+                                        <select class="form-control form-control-custom" id="timeframe" required>
+                                            <option value="">Select Timeframe</option>
+                                            <option value="1">1 Year</option>
+                                            <option value="2">2 Years</option>
+                                            <option value="3">3 Years</option>
+                                            <option value="5">5 Years</option>
+                                            <option value="10">10 Years</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="investmentCapacity" class="form-label fw-bold">Investment Capacity ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="investmentCapacity" placeholder="e.g., 200000" required>
+                                        <small class="text-muted">Available for growth investments</small>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">
+                                        <i class="fas fa-calculator me-2"></i>Calculate Growth Plan
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div id="growthResults" style="display: none;">
+                                    <div class="result-card">
+                                        <h4 class="mb-4">Growth Plan Analysis</h4>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h2" id="requiredGrowthRate">-</div>
+                                            <div>Required Annual Growth Rate</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="totalGrowth">-</div>
+                                            <div>Total Growth Required</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="yearlyTargets">-</div>
+                                            <div>Average Yearly Increase</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-4 bg-light rounded">
+                                        <h5>Growth Strategy Recommendations:</h5>
+                                        <ul id="growthRecommendations" class="mt-3"></ul>
+                                        <div class="text-center mt-3">
+                                            <button class="btn btn-success btn-lg" onclick="showGrowthLeadForm()">
+                                                <i class="fas fa-rocket me-2"></i>Get Custom Growth Plan
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROI Calculator -->
+                <div class="tab-pane fade" id="roi" role="tabpanel" aria-labelledby="roi-tab">
+                    <div class="calculator-card">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold mb-3">ROI Investment Calculator</h3>
+                            <p class="text-muted">Evaluate the return on your business investments and marketing spend</p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <form id="roiForm">
+                                    <div class="mb-4">
+                                        <label for="initialInvestment" class="form-label fw-bold">Initial Investment ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="initialInvestment" placeholder="e.g., 100000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="finalValue" class="form-label fw-bold">Final Value/Return ($)</label>
+                                        <input type="number" class="form-control form-control-custom" id="finalValue" placeholder="e.g., 150000" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="timePeriod" class="form-label fw-bold">Time Period</label>
+                                        <select class="form-control form-control-custom" id="timePeriod" required>
+                                            <option value="">Select Period</option>
+                                            <option value="3">3 Months</option>
+                                            <option value="6">6 Months</option>
+                                            <option value="12">1 Year</option>
+                                            <option value="24">2 Years</option>
+                                            <option value="36">3 Years</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="investmentType" class="form-label fw-bold">Investment Type</label>
+                                        <select class="form-control form-control-custom" id="investmentType" required>
+                                            <option value="">Select Type</option>
+                                            <option value="marketing">Marketing Campaign</option>
+                                            <option value="equipment">Equipment Purchase</option>
+                                            <option value="training">Staff Training</option>
+                                            <option value="technology">Technology Upgrade</option>
+                                            <option value="expansion">Business Expansion</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">
+                                        <i class="fas fa-calculator me-2"></i>Calculate ROI
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div id="roiResults" style="display: none;">
+                                    <div class="result-card">
+                                        <h4 class="mb-4">ROI Analysis</h4>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h2" id="roiPercentage">-</div>
+                                            <div>Total ROI</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="annualizedROI">-</div>
+                                            <div>Annualized ROI</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="totalReturn">-</div>
+                                            <div>Total Return</div>
+                                        </div>
+                                        
+                                        <div class="result-metric">
+                                            <div class="h4" id="paybackPeriod">-</div>
+                                            <div>Payback Period</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-4 bg-light rounded">
+                                        <h5 id="roiAssessment">ROI Assessment:</h5>
+                                        <p id="roiRecommendation" class="mt-3"></p>
+                                        <div class="text-center mt-3">
+                                            <button class="btn btn-success btn-lg" onclick="showROILeadForm()">
+                                                <i class="fas fa-chart-bar me-2"></i>Optimize Your ROI
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Business Growth Courses</h2>
+                <p class="lead text-muted">Proven strategies and systems to scale your business profitably</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-price">$2,497</div>
+                        <h4 class="mb-3">Scale to $10M Masterclass</h4>
+                        <p class="text-muted">Complete system to scale your business from $1M to $10M+ in revenue. Includes operations, sales, marketing, and team building.</p>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>12 weeks of intensive training</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Weekly group coaching calls</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Operations playbooks & templates</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Private mastermind community</li>
+                            <li><i class="fas fa-check text-success me-2"></i>90-day money-back guarantee</li>
+                        </ul>
+                        <button class="btn btn-primary-custom btn-lg w-100">
+                            <i class="fas fa-rocket me-2"></i>Enroll Now
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-price">$1,497</div>
+                        <h4 class="mb-3">Profit Optimization Blueprint</h4>
+                        <p class="text-muted">Learn to maximize profitability through cost optimization, pricing strategies, and operational efficiency improvements.</p>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>8 weeks of focused training</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Profit analysis tools & calculators</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Cost reduction strategies</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Pricing optimization methods</li>
+                            <li><i class="fas fa-check text-success me-2"></i>60-day money-back guarantee</li>
+                        </ul>
+                        <button class="btn btn-primary-custom btn-lg w-100">
+                            <i class="fas fa-chart-line me-2"></i>Enroll Now
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-price">$997</div>
+                        <h4 class="mb-3">Business Systems & Automation</h4>
+                        <p class="text-muted">Build scalable systems and processes that run your business without constant oversight. Perfect for growing companies.</p>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>6 weeks of system building</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Process documentation templates</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Automation recommendations</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Team training materials</li>
+                            <li><i class="fas fa-check text-success me-2"></i>30-day money-back guarantee</li>
+                        </ul>
+                        <button class="btn btn-primary-custom btn-lg w-100">
+                            <i class="fas fa-cogs me-2"></i>Enroll Now
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-price">$3,997</div>
+                        <h4 class="mb-3">Exit Planning Accelerator</h4>
+                        <p class="text-muted">Prepare your business for a profitable exit. Maximize valuation and structure deals for optimal tax outcomes.</p>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>16 weeks of exit preparation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Business valuation optimization</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Due diligence preparation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Tax optimization strategies</li>
+                            <li><i class="fas fa-check text-success me-2"></i>120-day money-back guarantee</li>
+                        </ul>
+                        <button class="btn btn-primary-custom btn-lg w-100">
+                            <i class="fas fa-trophy me-2"></i>Enroll Now
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-price">$797</div>
+                        <h4 class="mb-3">Marketing ROI Mastery</h4>
+                        <p class="text-muted">Learn to measure, optimize, and scale your marketing efforts for maximum return on investment.</p>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>5 weeks of marketing optimization</li>
+                            <li><i class="fas fa-check text-success me-2"></i>ROI tracking and analytics</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Campaign optimization strategies</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Budget allocation methods</li>
+                            <li><i class="fas fa-check text-success me-2"></i>30-day money-back guarantee</li>
+                        </ul>
+                        <button class="btn btn-primary-custom btn-lg w-100">
+                            <i class="fas fa-bullhorn me-2"></i>Enroll Now
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-price">$1,997</div>
+                        <h4 class="mb-3">Leadership & Team Building</h4>
+                        <p class="text-muted">Build high-performing teams and develop leadership skills to scale your organization effectively.</p>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>10 weeks of leadership training</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Team assessment tools</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Hiring and onboarding systems</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Performance management tools</li>
+                            <li><i class="fas fa-check text-success me-2"></i>60-day money-back guarantee</li>
+                        </ul>
+                        <button class="btn btn-primary-custom btn-lg w-100">
+                            <i class="fas fa-users me-2"></i>Enroll Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Student Success Stories</h2>
+                <p class="lead text-muted">Real results from real business owners</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <p class="mb-4">McNath Academy's Scale to $10M course helped us grow from $2M to $8M in revenue in just 18 months. The systems and strategies are incredibly practical.</p>
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div>
+                                <div class="fw-bold">Lisa Chang</div>
+                                <div class="text-muted">CEO, Digital Solutions Inc.</div>
+                                <div class="text-warning">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <p class="mb-4">The Profit Optimization Blueprint increased our margins by 12% in the first quarter. ROI was immediate and substantial.</p>
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div>
+                                <div class="fw-bold">Michael Torres</div>
+                                <div class="text-muted">Owner, Torres Manufacturing</div>
+                                <div class="text-warning">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <p class="mb-4">Exit Planning Accelerator helped us sell our business for 40% more than we initially expected. Best investment we ever made.</p>
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div>
+                                <div class="fw-bold">Amanda Foster</div>
+                                <div class="text-muted">Former CEO, Foster Logistics</div>
+                                <div class="text-warning">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-3">Ready to Scale Your Business?</h2>
+                    <p class="lead mb-0">Join 5,000+ business owners who have transformed their companies with proven growth strategies.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="tel:+1-555-ACADEMY" class="btn btn-light btn-lg">
+                        <i class="fas fa-phone me-2"></i>(555) ACADEMY
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-graduation-cap me-2"></i>McNath Academy
+                    </h4>
+                    <p class="mb-3">Business growth education for entrepreneurs who want to scale profitably. Learn from proven experts and join a community of successful business owners.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-youtube fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Courses</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">Scale to $10M</a></li>
+                        <li><a href="#" class="text-white-50">Profit Optimization</a></li>
+                        <li><a href="#" class="text-white-50">Systems & Automation</a></li>
+                        <li><a href="#" class="text-white-50">Exit Planning</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Free Tools</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">Profit Calculator</a></li>
+                        <li><a href="#" class="text-white-50">Break-Even Tool</a></li>
+                        <li><a href="#" class="text-white-50">Growth Planner</a></li>
+                        <li><a href="#" class="text-white-50">ROI Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone me-2"></i>(555) ACADEMY</p>
+                        <p><i class="fas fa-envelope me-2"></i>growth@mcnathacademy.com</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>Los Angeles, CA</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="mb-0">&copy; 2026 McNath Academy. All rights reserved.</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <a href="#" class="text-white-50 me-3">Privacy Policy</a>
+                    <a href="#" class="text-white-50">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lead Capture Modals (Hidden by default) -->
+    <div id="leadFormModal" class="modal" style="display: none;">
+        <div class="modal-content p-4 bg-primary text-white rounded">
+            <h4 class="mb-3" id="modalTitle">Get Your Custom Business Plan</h4>
+            <p class="mb-3" id="modalDescription">Receive personalized recommendations based on your calculator results.</p>
+            <form id="leadCaptureForm">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="leadName" placeholder="Full Name" required>
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" id="leadEmail" placeholder="Business Email" required>
+                </div>
+                <div class="mb-3">
+                    <input type="tel" class="form-control" id="leadPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="leadCompany" placeholder="Company Name" required>
+                </div>
+                <button type="submit" class="btn btn-light btn-lg w-100">
+                    Send My Custom Plan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Profit Margin Calculator
+        document.getElementById('profitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const revenue = parseFloat(document.getElementById('revenue').value);
+            const cogs = parseFloat(document.getElementById('cogs').value);
+            const expenses = parseFloat(document.getElementById('expenses').value);
+            const industry = document.getElementById('profitIndustry').value;
+            
+            if (!revenue || !cogs || !expenses || !industry) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Calculate metrics
+            const grossProfit = revenue - cogs;
+            const netProfit = grossProfit - expenses;
+            const grossMargin = (grossProfit / revenue) * 100;
+            const netMargin = (netProfit / revenue) * 100;
+            
+            // Industry benchmarks
+            const benchmarks = {
+                'software': {gross: 80, net: 20},
+                'professional': {gross: 60, net: 15},
+                'retail': {gross: 45, net: 8},
+                'manufacturing': {gross: 35, net: 10},
+                'construction': {gross: 25, net: 5},
+                'healthcare': {gross: 55, net: 12},
+                'other': {gross: 40, net: 10}
+            };
+            
+            const benchmark = benchmarks[industry];
+            
+            // Format results
+            function formatCurrency(num) {
+                return '$' + num.toLocaleString();
+            }
+            
+            document.getElementById('grossMargin').textContent = grossMargin.toFixed(1) + '%';
+            document.getElementById('netMargin').textContent = netMargin.toFixed(1) + '%';
+            document.getElementById('grossProfit').textContent = formatCurrency(grossProfit);
+            document.getElementById('netProfit').textContent = formatCurrency(netProfit);
+            
+            // Industry comparison
+            let comparison = '';
+            if (grossMargin > benchmark.gross) {
+                comparison += `<span class="text-success">✓ Gross margin ${(grossMargin - benchmark.gross).toFixed(1)}% above industry average</span><br>`;
+            } else {
+                comparison += `<span class="text-warning">⚠ Gross margin ${(benchmark.gross - grossMargin).toFixed(1)}% below industry average</span><br>`;
+            }
+            
+            if (netMargin > benchmark.net) {
+                comparison += `<span class="text-success">✓ Net margin ${(netMargin - benchmark.net).toFixed(1)}% above industry average</span>`;
+            } else {
+                comparison += `<span class="text-warning">⚠ Net margin ${(benchmark.net - netMargin).toFixed(1)}% below industry average</span>`;
+            }
+            
+            document.getElementById('industryComparison').innerHTML = comparison;
+            document.getElementById('profitResults').style.display = 'block';
+        });
+        
+        // Break-Even Calculator
+        document.getElementById('breakevenForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fixedCosts = parseFloat(document.getElementById('fixedCosts').value);
+            const variableCost = parseFloat(document.getElementById('variableCostPerUnit').value);
+            const price = parseFloat(document.getElementById('pricePerUnit').value);
+            
+            if (!fixedCosts || !variableCost || !price || variableCost >= price) {
+                alert('Please check your inputs. Variable cost must be less than selling price.');
+                return;
+            }
+            
+            const contributionMarginPerUnit = price - variableCost;
+            const contributionMarginPercent = (contributionMarginPerUnit / price) * 100;
+            const breakevenUnits = Math.ceil(fixedCosts / contributionMarginPerUnit);
+            const breakevenRevenue = breakevenUnits * price;
+            
+            document.getElementById('breakevenUnits').textContent = breakevenUnits.toLocaleString();
+            document.getElementById('breakevenRevenue').textContent = '$' + breakevenRevenue.toLocaleString();
+            document.getElementById('contributionMargin').textContent = contributionMarginPercent.toFixed(1) + '%';
+            
+            // Profit projections
+            const projections = [
+                {units: breakevenUnits * 1.25, label: '25% above break-even'},
+                {units: breakevenUnits * 1.5, label: '50% above break-even'},
+                {units: breakevenUnits * 2, label: 'Double break-even'}
+            ];
+            
+            let projectionsHtml = '';
+            projections.forEach(proj => {
+                const revenue = proj.units * price;
+                const profit = (proj.units * contributionMarginPerUnit) - fixedCosts;
+                projectionsHtml += `<div class="d-flex justify-content-between">
+                    <span>${Math.round(proj.units)} units (${proj.label}):</span>
+                    <strong>$${profit.toLocaleString()} profit</strong>
+                </div>`;
+            });
+            
+            document.getElementById('profitProjections').innerHTML = projectionsHtml;
+            document.getElementById('breakevenResults').style.display = 'block';
+        });
+        
+        // Growth Rate Calculator
+        document.getElementById('growthForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentRevenue = parseFloat(document.getElementById('currentRevenue').value);
+            const targetRevenue = parseFloat(document.getElementById('targetRevenue').value);
+            const timeframe = parseFloat(document.getElementById('timeframe').value);
+            const investment = parseFloat(document.getElementById('investmentCapacity').value);
+            
+            if (!currentRevenue || !targetRevenue || !timeframe || !investment || targetRevenue <= currentRevenue) {
+                alert('Please check your inputs. Target revenue must be higher than current revenue.');
+                return;
+            }
+            
+            // Calculate required growth rate using compound growth formula
+            const requiredGrowthRate = (Math.pow(targetRevenue / currentRevenue, 1/timeframe) - 1) * 100;
+            const totalGrowth = ((targetRevenue - currentRevenue) / currentRevenue) * 100;
+            const yearlyIncrease = (targetRevenue - currentRevenue) / timeframe;
+            
+            document.getElementById('requiredGrowthRate').textContent = requiredGrowthRate.toFixed(1) + '%';
+            document.getElementById('totalGrowth').textContent = totalGrowth.toFixed(0) + '%';
+            document.getElementById('yearlyTargets').textContent = '$' + yearlyIncrease.toLocaleString();
+            
+            // Growth recommendations
+            const recommendations = [];
+            if (requiredGrowthRate > 50) {
+                recommendations.push('Aggressive growth strategy required - consider acquisitions');
+                recommendations.push('Significant marketing and sales investment needed');
+                recommendations.push('Team expansion and operational scaling critical');
+            } else if (requiredGrowthRate > 25) {
+                recommendations.push('Strong growth strategy needed - focus on market expansion');
+                recommendations.push('Invest heavily in proven marketing channels');
+                recommendations.push('Build scalable systems and processes');
+            } else {
+                recommendations.push('Achievable organic growth - optimize current operations');
+                recommendations.push('Focus on customer retention and upselling');
+                recommendations.push('Gradual team and system improvements');
+            }
+            
+            if (investment < yearlyIncrease * 0.1) {
+                recommendations.push('⚠ Consider increasing investment capacity for faster growth');
+            }
+            
+            const recList = document.getElementById('growthRecommendations');
+            recList.innerHTML = recommendations.map(rec => `<li><i class="fas fa-lightbulb text-warning me-2"></i>${rec}</li>`).join('');
+            
+            document.getElementById('growthResults').style.display = 'block';
+        });
+        
+        // ROI Calculator
+        document.getElementById('roiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const investment = parseFloat(document.getElementById('initialInvestment').value);
+            const finalValue = parseFloat(document.getElementById('finalValue').value);
+            const timePeriod = parseFloat(document.getElementById('timePeriod').value);
+            const investmentType = document.getElementById('investmentType').value;
+            
+            if (!investment || !finalValue || !timePeriod || !investmentType || finalValue <= 0 || investment <= 0) {
+                alert('Please fill in all fields with valid positive numbers.');
+                return;
+            }
+            
+            const totalReturn = finalValue - investment;
+            const roiPercent = (totalReturn / investment) * 100;
+            const annualizedROI = (Math.pow(finalValue / investment, 12/timePeriod) - 1) * 100;
+            const paybackPeriodMonths = timePeriod * (investment / finalValue);
+            
+            document.getElementById('roiPercentage').textContent = roiPercent.toFixed(1) + '%';
+            document.getElementById('annualizedROI').textContent = annualizedROI.toFixed(1) + '%';
+            document.getElementById('totalReturn').textContent = '$' + totalReturn.toLocaleString();
+            document.getElementById('paybackPeriod').textContent = paybackPeriodMonths.toFixed(1) + ' months';
+            
+            // ROI Assessment
+            let assessment = '';
+            let recommendation = '';
+            
+            if (roiPercent > 100) {
+                assessment = 'Excellent ROI! 🎉';
+                recommendation = 'This is an outstanding return. Consider scaling this type of investment.';
+            } else if (roiPercent > 50) {
+                assessment = 'Very Good ROI ✅';
+                recommendation = 'Strong return on investment. This strategy is working well.';
+            } else if (roiPercent > 20) {
+                assessment = 'Good ROI 👍';
+                recommendation = 'Solid return. Look for opportunities to optimize and improve.';
+            } else if (roiPercent > 0) {
+                assessment = 'Positive ROI ⚠️';
+                recommendation = 'Modest return. Consider ways to improve efficiency or reallocate resources.';
+            } else {
+                assessment = 'Negative ROI ❌';
+                recommendation = 'This investment lost money. Analyze what went wrong and adjust strategy.';
+            }
+            
+            document.getElementById('roiAssessment').textContent = assessment;
+            document.getElementById('roiRecommendation').textContent = recommendation;
+            
+            document.getElementById('roiResults').style.display = 'block';
+        });
+        
+        // Lead capture functions
+        function showProfitLeadForm() {
+            showLeadForm('Get Your Profit Optimization Plan', 'Receive a custom analysis of your profit margins and specific recommendations to improve profitability.');
+        }
+        
+        function showBreakevenLeadForm() {
+            showLeadForm('Get Your Growth Strategy', 'Receive a detailed plan to exceed your break-even point and scale profitably.');
+        }
+        
+        function showGrowthLeadForm() {
+            showLeadForm('Get Your Custom Growth Plan', 'Receive a personalized roadmap to achieve your revenue targets with specific action steps.');
+        }
+        
+        function showROILeadForm() {
+            showLeadForm('Optimize Your Investment ROI', 'Get expert recommendations to improve your investment returns and maximize business value.');
+        }
+        
+        function showLeadForm(title, description) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('leadFormModal').style.display = 'block';
+        }
+        
+        // Lead form submission
+        document.getElementById('leadCaptureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('leadName').value,
+                email: document.getElementById('leadEmail').value,
+                phone: document.getElementById('leadPhone').value,
+                company: document.getElementById('leadCompany').value,
+                source: 'McNath Academy Calculator',
+                calculatorType: document.querySelector('.nav-link.active').textContent.trim()
+            };
+            
+            // Here you would integrate with HubSpot API or your CRM
+            console.log('Lead captured:', formData);
+            
+            // Show success message
+            alert('Thank you! Your personalized business plan will be emailed to you within 24 hours. A business growth advisor will also contact you to discuss your goals.');
+            
+            // Reset and hide form
+            this.reset();
+            document.getElementById('leadFormModal').style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('leadFormModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.backgroundColor = 'white';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
